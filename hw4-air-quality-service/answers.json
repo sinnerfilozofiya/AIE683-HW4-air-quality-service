@@ -1,22 +1,43 @@
 {
-  "student_id": null,
-  "horizon_hours": null,
-  "weather_policy": null,
-  "oracle_gap_mae": null,
-  "baseline_val_mae": null,
-  "champion_val_mae": null,
-  "drifted_features": null,
-  "fault_start": null,
-  "champion_version": null,
-  "challenger_version": null,
-  "promoted": null,
-  "champion_mae_fresh": null,
-  "challenger_mae_fresh": null,
-  "challenger_minus_champion_ci": null,
+  "student_id": "N26120261",
+  "horizon_hours": 24,
+  "weather_policy": "observed_at_origin_only",
+  "oracle_gap_mae": 22.675005411650112,
+  "baseline_val_mae": {
+    "value": 70.53898292947629,
+    "run_id": "2b7e441285c34ceba9d5025c2618894b",
+    "metric": "val_mae"
+  },
+  "champion_val_mae": {
+    "value": 65.80155183773307,
+    "run_id": "6f03cee9770545ec94d6013353edfb9b",
+    "metric": "val_mae"
+  },
+  "drifted_features": [
+    "TEMP"
+  ],
+  "fault_start": "2014-06-01",
+  "champion_version": 1,
+  "challenger_version": 2,
+  "promoted": false,
+  "champion_mae_fresh": {
+    "value": 69.74893490127207,
+    "run_id": "6f03cee9770545ec94d6013353edfb9b",
+    "metric": "fresh_mae"
+  },
+  "challenger_mae_fresh": {
+    "value": 67.87229339137315,
+    "run_id": "0995eb097259458ab1e099fa596a470d",
+    "metric": "fresh_mae"
+  },
+  "challenger_minus_champion_ci": [
+    -4.880674813643132,
+    0.779471813662828
+  ],
   "memo": {
-    "decision": null,
-    "main_risk": null,
-    "action_on_fault": null,
-    "justification": ""
+    "decision": "keep_champion",
+    "main_risk": "sensor_fault",
+    "action_on_fault": "fix_input_only",
+    "justification": "Forecasts use only data known at the origin hour. Weather at the target hour is not available to the service; on 2013 it would have lowered MAE by 22.7 \u00b5g/m\u00b3. From 2014-06-01 the feed records temperature in Fahrenheit (1.8\u00b0C+32) while the other sensors do not change. Recent PM2.5 still carries the forecast, so the error does not collapse, but the temperature input is wrong and converting it back helps. On corrected September\u2013December 2014 data, the 95% interval for challenger MAE minus champion MAE is [-4.88, 0.78]. The interval is not entirely below zero, so the champion stays. Fix the temperature unit. Do not retrain on the Fahrenheit values."
   }
 }

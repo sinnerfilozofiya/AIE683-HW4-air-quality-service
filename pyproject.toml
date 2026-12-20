@@ -1,0 +1,20 @@
+[project]
+name = "aie683-hw4-air-quality"
+version = "0.1.0"
+description = "AIE683 HW4 air-quality alert service"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "ipykernel",
+    "jupyter",
+    "mlflow",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+]
+
+[tool.uv]
+package = false
